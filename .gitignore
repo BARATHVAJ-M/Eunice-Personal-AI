@@ -5,6 +5,7 @@
 !/eunice/
 !/docs/
 !/.gitignore
+!/README.md
 
 # Ignore specific things inside the whitelisted directories
 __pycache__/
