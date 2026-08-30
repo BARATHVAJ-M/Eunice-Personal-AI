@@ -1,0 +1,19 @@
+# Ignore everything in the root by default
+/*
+
+# Whitelist the important directories and files
+!/eunice/
+!/docs/
+!/.gitignore
+
+# Ignore specific things inside the whitelisted directories
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.env
+*.db
+*.sqlite3
+.vscode/
+.idea/
+.DS_Store
