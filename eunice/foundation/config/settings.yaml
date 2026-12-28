@@ -1,0 +1,69 @@
+# ===================================================
+# EUNICE SYSTEM SETTINGS & PREFERENCES (settings.yaml)
+# Safe to commit. Structured configuration options.
+# ===================================================
+
+database:
+  url: "sqlite:///storage/eunice.db"
+
+server:
+  host: "127.0.0.1"
+  port: 8000
+  cors_origins:
+    - "http://localhost:8000"
+    - "http://127.0.0.1:8000"
+
+models:
+  default_model: "qwen3.5:4b"
+  router_model: "qwen3.5:4b"
+  reasoning_model: "qwen3.5:4b"
+  embedding_model: "nomic-embed-text"
+  context_window: 8192                # Explicit Ollama num_ctx desk size for chat & RAG
+  planning_context_window: 4096       # Compact KV cache size for reliable JSON tool planning
+  planning_max_tokens: 512            # Caps JSON planning output length so generation stops quickly
+  think_and_flush: false              # Keep model warm between turns instead of unloading immediately
+  keep_alive: "15m"                   # Keep qwen3.5:4b warm longer to avoid 10-25s cold reloads
+  chat_thinking: false
+  task_planning_thinking: false       # Disable hidden CoT during JSON tool planning for faster laptop latency
+  request_timeout_seconds: 180
+
+memory:
+  short_term_ttl_days: 30             # Unpinned chats auto-delete after 30 days of inactivity
+  short_term_max_messages: 50         # Maximum messages kept per short-term conversation
+  long_term_recall_limit: 3           # Maximum long-term/skill memories injected per prompt
+  min_relevance_score: 0.35           # Minimum relevance threshold to avoid polluting 3B models
+
+safety:
+  strict_mode: true                   # Requires confirmation on all file/system mutations
+  auto_approve_safe_reads: true       # Read-only operations auto-execute without prompting
+  max_terminal_timeout: 30            # Kills hung PowerShell processes after 30 seconds
+  max_continuous_seconds: 300         # Hard ceiling for continuous loop tasks
+  default_poll_interval_seconds: 4    # Default observation poll interval for continuous tasks
+  max_continuous_iterations: 20       # Maximum LLM decision turns per continuous task
+  max_lease_seconds: 300              # Maximum TTL for scoped task approval leases
+
+scheduler:
+  enabled: true                       # Starts background SchedulerWorker on boot
+  poll_interval_seconds: 5            # Checks due scheduled jobs every 5 seconds
+  max_catchup_seconds: 86400          # Runs missed due jobs created within last 24h
+
+features:
+  enable_os: true
+  enable_desktop: true
+  enable_web_search: true
+  enable_browser: true
+  enable_voice: true
+  enable_gmail: true
+  enable_gmail_mcp: true
+  enable_canva_mcp: false
+
+voice:
+  tts_voice: "af_heart"
+  tts_speed: 1.0
+  kokoro_model_path: "storage/models/kokoro/kokoro-v1.0.onnx"
+  kokoro_voices_path: "storage/models/kokoro/voices-v1.0.bin"
+
+paths:
+  database_file: "storage/eunice.db"
+  secrets_dir: "storage/secrets"
+  logs_file: "storage/eunice.log"

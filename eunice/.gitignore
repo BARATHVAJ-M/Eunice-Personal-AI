@@ -1,0 +1,34 @@
+# ===================================================
+# EUNICE Module Ignore Rules (Paired with Repo Root)
+# ===================================================
+
+.env
+.env.*
+!.env.example
+
+storage/secrets/
+storage/models/
+storage/media/
+storage/*.db*
+storage/*.sqlite3*
+storage/*.log*
+*credentials*.json
+*token*.json
+*.pem
+*.key
+
+docs/*.pdf
+docs/*.html
+
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+build/
+dist/
+*.egg-info/

@@ -1,20 +1,57 @@
-# Ignore everything in the root by default
-/*
+# ===================================================
+# EUNICE GIT IGNORE & SECURITY SHIELD (Repo Root)
+# ===================================================
 
-# Whitelist the important directories and files
-!/eunice/
-!/docs/
-!/.gitignore
-!/README.md
+# Root scratch / personal notes
+note review.md
+*.tmp
+tmp*/
 
-# Ignore specific things inside the whitelisted directories
+# Strict Secrets & Credentials Shield (NEVER push)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*credentials*.json
+*token*.json
+*.pem
+*.key
+eunice/storage/secrets/
+
+# Local Runtime State, Databases, Logs & Media
+eunice/storage/*.db*
+eunice/storage/*.sqlite3*
+eunice/storage/*.log*
+eunice/storage/media/
+
+# Heavy Local AI Model Binaries (>100 MB, downloaded locally)
+eunice/storage/models/
+
+# Generated / Unwanted Docs Binaries
+eunice/docs/*.pdf
+eunice/docs/*.html
+
+# Python & Node Environments, Caches & Build Artifacts
+.venv/
+venv/
+env/
 __pycache__/
 *.py[cod]
 *$py.class
-.venv/
-.env
-*.db
-*.sqlite3
+*.egg-info/
+.pytest_cache/
+**/.pytest_cache/
+**/__pycache__/
+eunice/.venv/
+eunice/frontend/node_modules/
+eunice/frontend/dist/
+build/
+dist/
+
+# IDE & OS Metadata
 .vscode/
 .idea/
 .DS_Store
+Thumbs.db

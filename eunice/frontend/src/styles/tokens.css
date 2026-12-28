@@ -1,0 +1,188 @@
+/* ==========================================================================
+   EUNICE Design System — Lightweight Tokens & Theme Base
+   Palette: Accessible Green-and-Black | Typography: Nunito + Monospace
+   ========================================================================== */
+
+:root {
+  /* Surfaces (flat, crisp contrast, zero GPU blur overhead) */
+  --bg-void: #070a08;
+  --bg-base: #0b0f0c;
+  --bg-elevated: #101612;
+  --bg-surface: #151e18;
+  --bg-surface-hover: #1b2820;
+  --bg-user-bubble: #132a1b;
+
+  /* Borders */
+  --border-subtle: #1f2e23;
+  --border-strong: #2d4433;
+  --border-focus: #22c55e;
+  --border-user-bubble: #245134;
+
+  /* Typography Colors (WCAG AA compliant on dark surfaces) */
+  --text-primary: #eef6f0;
+  --text-secondary: #a3b8a8;
+  --text-muted: #7b9381;
+  --text-on-accent: #041108;
+
+  /* Green Accents */
+  --accent-primary: #22c55e;
+  --accent-hover: #16a34a;
+  --accent-soft: rgba(34, 197, 94, 0.14);
+  --accent-border: rgba(34, 197, 94, 0.42);
+
+  /* Semantic Status */
+  --status-safe: #22c55e;
+  --status-safe-soft: rgba(34, 197, 94, 0.14);
+  --status-safe-text: #86efac;
+
+  --status-elevated: #eab308;
+  --status-elevated-soft: rgba(234, 179, 8, 0.14);
+  --status-elevated-text: #fde047;
+
+  --status-critical: #ef4444;
+  --status-critical-fill: #dc2626;
+  --status-critical-soft: rgba(239, 68, 68, 0.14);
+  --status-critical-text: #fca5a5;
+
+  /* Typography */
+  --font-sans: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.95rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.65rem;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Minimal floating elevation (dialogs & popovers only) */
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.55);
+
+  /* Fast micro-feedback only */
+  --transition-fast: 100ms ease-out;
+
+  /* Z-index Layers */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-popover: 40;
+  --z-backdrop: 190;
+  --z-drawer: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+
+  /* Layout Geometry */
+  --sidebar-width: 264px;
+  --header-height: 52px;
+  --content-max-width: 780px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+  color: inherit;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+button:focus:not(:focus-visible),
+select:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible),
+input:focus:not(:focus-visible) {
+  outline: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background-color: rgba(34, 197, 94, 0.28);
+  color: var(--text-primary);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: var(--radius-full);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,209 @@
+/* ==========================================================================
+   EUNICE Layout — Lightweight Responsive Shell (Zero Blur, Zero Layout Jitter)
+   ========================================================================== */
+
+html,
+body,
+.app-shell,
+.workspace-main {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.app-shell {
+  display: flex;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  position: relative;
+}
+
+/* ---------- Sidebar (Desktop Default, instant collapse without layout jitter) ---------- */
+.sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-void);
+  border-right: 1px solid var(--border-subtle);
+  overflow: hidden;
+  z-index: var(--z-sticky);
+}
+
+.app-shell.sidebar-collapsed .sidebar {
+  display: none;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+/* ---------- Main Workspace Column ---------- */
+.workspace-main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-base);
+  position: relative;
+}
+
+/* ---------- Minimal Top Header ---------- */
+.top-header {
+  height: var(--header-height);
+  min-height: var(--header-height);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0 var(--space-4);
+  background-color: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+  z-index: var(--z-sticky);
+}
+
+.header-left,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.header-right {
+  justify-content: flex-end;
+}
+
+/* ---------- Chat Viewport (No smooth scroll fighting SSE token writes) ---------- */
+.chat-viewport {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5) var(--space-5);
+}
+
+.chat-viewport > .welcome-state {
+  max-width: 660px;
+  width: 100%;
+  margin: auto;
+}
+
+.chat-viewport > .message-thread,
+.chat-viewport > .task-panel {
+  max-width: var(--content-max-width);
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Bottom-Anchored Composer Dock (Flat, Clean) ---------- */
+.composer-dock {
+  flex-shrink: 0;
+  width: 100%;
+  padding: var(--space-2) var(--space-5) var(--space-4);
+  background-color: var(--bg-base);
+  z-index: var(--z-base);
+}
+
+.composer-dock > form {
+  max-width: var(--content-max-width);
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ---------- Unified Full-Height Workspace Views (Tasks, MCP, Memories, Vaults, Personality) ---------- */
+.workspace-view {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-5);
+}
+
+.workspace-view-inner {
+  max-width: 880px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ---------- Responsive Mobile / Narrow Layout (<= 768px) ---------- */
+@media (max-width: 768px) {
+  .sidebar {
+    display: flex;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(280px, 86vw);
+    max-width: 86vw;
+    z-index: var(--z-drawer);
+    transform: translateX(-100%);
+    border-right: 1px solid var(--border-strong);
+    transition: transform 140ms ease-out;
+  }
+
+  .app-shell.sidebar-collapsed .sidebar {
+    display: flex;
+  }
+
+  .app-shell.drawer-open .sidebar {
+    transform: translateX(0);
+    box-shadow: var(--shadow-popover);
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-backdrop);
+    background-color: rgba(4, 7, 5, 0.72);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .app-shell.drawer-open .sidebar-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .top-header {
+    height: auto;
+    min-height: 48px;
+    padding: 8px 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .header-left,
+  .header-right {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  #model-select {
+    max-width: 145px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .chat-viewport,
+  .workspace-view {
+    padding: 14px 12px;
+  }
+
+  .composer-dock {
+    padding: 6px 12px 12px;
+  }
+}
